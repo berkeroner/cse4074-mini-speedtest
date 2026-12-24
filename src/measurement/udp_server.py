@@ -1,14 +1,4 @@
-"""Measurement Server UDP component with session dispatch & loss/delay simulation.
-
-Design highlights (Person B):
-- Runs in its own thread completely independent of TCP session handlers.
-- Strictly validates every incoming UDP datagram; malformed datagrams or unknown/
-  inactive sessions are logged and ignored without crashing the server (T8).
-- Configurable reply-drop probability (0-100%, with optional reproducible seed or
-  deterministic drop pattern) and artificial reply delay (ms).
-- Delayed replies are dispatched via non-blocking `threading.Timer` instances so
-  delay simulation never blocks TCP handlers or other UDP probes.
-"""
+"""UDP probe server with session-based dispatch and optional loss/delay simulation."""
 
 from __future__ import annotations
 

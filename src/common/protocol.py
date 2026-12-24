@@ -1,9 +1,4 @@
-"""Shared application-layer protocol definitions, TCP framing, and UDP validation.
-
-Matches the CSE4074 Mini-Speedtest shared protocol specification:
-- TCP control frames: 4-byte unsigned big-endian length prefix + UTF-8 JSON.
-- UDP datagrams: UTF-8 JSON with `type`, `session_id`, and `seq`.
-"""
+"""Application-layer protocol helpers for TCP framing and UDP datagrams."""
 
 from __future__ import annotations
 
@@ -12,7 +7,7 @@ import socket
 import struct
 from typing import Any
 
-# Protocol limits & defaults (Section 6)
+# Protocol limits & defaults
 MAX_CONTROL_FRAME_BYTES = 65_536  # 64 KB
 DEFAULT_DIRECTORY_PORT = 5000
 DEFAULT_TCP_BYTES = 10_000_000    # 10 MB

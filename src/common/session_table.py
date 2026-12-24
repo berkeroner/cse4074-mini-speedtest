@@ -1,10 +1,4 @@
-"""Thread-safe shared SessionTable for Measurement Server TCP & UDP threads.
-
-Lock discipline:
-- All table mutations and lookups acquire `self._lock` only for the duration of
-  in-memory dictionary operations.
-- The lock is NEVER held during blocking network I/O or artificial delay waits.
-"""
+"""Thread-safe registry for active measurement sessions."""
 
 from __future__ import annotations
 
